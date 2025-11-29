@@ -1,23 +1,51 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import AddStudent from "./pages/AddStudent";
 import ViewStudents from "./pages/ViewStudents";
-import 'bootstrap/dist/css/bootstrap.min.css';
-
+import Navbar from "./components/Navbar";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
   return (
     <Router>
-      <Navbar />
       <Routes>
-       <Route path="/add-student" element={<AddStudent />} />
-          <Route path="/" element={<h2>Welcome to Dashboard</h2>} />
-        <Route path="/add-student" element={<AddStudent />} />
-        <Route path="/view-students" element={<ViewStudents />} />
+        <Route path="/" element={<Navigate to="/Dashboard" />} />
+        <Route path="/login" element={<Login / >} />
+        <Route
+          path="/dashboard"
+          element={
+            <>
+              <Navbar />
+              <Dashboard />
+            </>
+          }
+        />
+        <Route
+          path="/add-student"
+          element={
+            <>
+              <Navbar />
+              <AddStudent />
+            </>
+          }
+        />
+        <Route
+          path="/view-students"
+          element={
+            <>
+              <Navbar />
+              <ViewStudents />
+            </>
+          }
+        />
       </Routes>
     </Router>
   );
+}
+
+function Sidebar() {
+  return <div>Sidebar Component</div>;
 }
 
 export default App;
