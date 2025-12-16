@@ -189,15 +189,26 @@ export default function AddStudent() {
                   <input type="text" className="form-control" placeholder="Enter Sr No." />
                 </div>
                 <div className="col-md-4">
-                  <label className="form-label">Issuing Auth Board</label>
-                  <input type="text" className="form-control" placeholder="Enter Issuing Auth Board" />
+                  <label className="form-label">Select an option</label>
+                  <select className="form-select">
+                    <option>UG</option>
+                    <option>PG</option>
+                  </select>
                 </div>
+                
                  <div className="col-md-4">
                   <label className="form-label">Validity</label>
                   <input type="text" className="form-control" placeholder="Enter Validity" />
                 </div>
-
               </div>
+              <div className="row mb-3">
+                <div className="col-md-4">
+                  <label className="form-label">Issuing Auth Board</label>
+                  <input type="text" className="form-control" placeholder="Enter Issuing Auth Board" />
+                </div>
+              </div>
+
+
             </form>
           </div>
         </div>
@@ -314,6 +325,11 @@ export default function AddStudent() {
                 <label className="form-label">Landline No 1</label>
                 <input type="tel" className="form-control" placeholder="Enter Line no" />
               </div>
+              
+              <div className="col-md-9">
+                <label className="form-label">Aadhaar no. 1</label>
+                <input type="text" className="form-control" placeholder="Enter Aadhaar no." />
+              </div>
               <div className="col-md-9">
                 <label className="form-label">Address 1</label>
                 <input type="text" className="form-control" placeholder="Enter Address" />
@@ -343,6 +359,10 @@ export default function AddStudent() {
               <div className="col-md-3">
                 <label className="form-label">Landline No 2</label>
                 <input type="tel" className="form-control" placeholder="Enter Line no" />
+              </div>
+              <div className="col-md-9">
+                <label className="form-label">Aadhaar no. 2</label>
+                <input type="text" className="form-control" placeholder="Enter Aadhaar no." />
               </div>
               <div className="col-md-9">
                 <label className="form-label">Address 2</label>
