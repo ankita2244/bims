@@ -91,7 +91,7 @@ export default function AddStudent() {
                 </div>
               <div className="row mb-3">
                 <div className="col-md-4">
-                  <label className="form-label">Sex*</label>
+                   <label className="form-label">Sex</label>
                   <select className="form-select">
                     <option>Male</option>
                     <option>Female</option>
