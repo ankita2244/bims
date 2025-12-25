@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
+import Register from "./pages/Registration";
 import Dashboard from "./pages/Dashboard";
 import AddStudent from "./pages/AddStudent";
 import ViewStudents from "./pages/ViewStudents";
@@ -10,17 +11,19 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Navigate to="/Dashboard" />} />
-        <Route path="/login" element={<Login / >} />
-        <Route
-          path="/dashboard"
-          element={
-            <>
-              <Navbar />
-              <Dashboard />
-            </>
-          }
-        />
+        {/* Redirect root to login */}
+        
+
+        <Route path="/login" element={<Login />} />
+<Route path="/register" element={<Register />} />
+<Route path="/dashboard" element={
+  <>
+    <Navbar />
+    <Dashboard />
+  </>
+} />
+
+        {/* Add Student */}
         <Route
           path="/add-student"
           element={
@@ -30,6 +33,8 @@ function App() {
             </>
           }
         />
+
+        {/* View Students */}
         <Route
           path="/view-students"
           element={
@@ -39,13 +44,12 @@ function App() {
             </>
           }
         />
+
+        {/* Fallback Route */}
+        <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </Router>
   );
-}
-
-function Sidebar() {
-  return <div>Sidebar Component</div>;
 }
 
 export default App;
